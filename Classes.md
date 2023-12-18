@@ -9,7 +9,7 @@ classDiagram
     +y-coord
   }
   class Feature {
-    +Coordinates coord
+    +Coordinates ballCoord
     +bool enterableFromAbove
   }
   Feature <|-- Flipper
@@ -23,15 +23,26 @@ classDiagram
   Spinner <|-- Ordered Spinner
   Spinner <|-- Unordered Spinner
   class Box {
-    +Coordinates coord
+    +Coordinates topLeft
+    +Coordinates botRight
+    +int points
+    +clear()
   }
   Box <|-- Combobox
-  class FeatureSet
+  class FeatureSet {
+    +Feature[] members
+    +isFilled()
+    +clear()
+  }
   FeatureSet <|-- BumperSet
   FeatureSet <|-- DropTargetSet
   FeatureSet <|-- SkillshotSet
   class Zone
-  class Bonus
+  class Bonus {
+    +Coordinates topLeft
+    +Coordinates botRight
+    +activate()
+  }
   class BonusIndicator
   class Ball
   class Score {
@@ -41,6 +52,7 @@ classDiagram
     +int nudgesUsed
     +int round
     +Roll roll
+    +Score score
     +tilt()
   }
   class Roll
