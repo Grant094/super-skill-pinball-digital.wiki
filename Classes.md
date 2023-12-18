@@ -9,7 +9,8 @@ classDiagram
     +y-coord
   }
   class Feature {
-    +Coordinates
+    +Coordinates coord
+    +bool enterableFromAbove
   }
   Feature <|-- Flipper
   Feature <|-- Lane
@@ -22,7 +23,7 @@ classDiagram
   Spinner <|-- Ordered Spinner
   Spinner <|-- Unordered Spinner
   class Box {
-    +Coordinates
+    +Coordinates coord
   }
   Box <|-- Combobox
   class FeatureSet
@@ -33,4 +34,14 @@ classDiagram
   class Bonus
   class BonusIndicator
   class Ball
+  class Score {
+    +increase(int amount)
+  }
+  class Game {
+    +int nudgesUsed
+    +int round
+    +Roll roll
+    +tilt()
+  }
+  class Roll
 ```
