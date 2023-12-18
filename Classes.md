@@ -4,7 +4,13 @@ This page will contain the design of classes and subclasses for a pin.
 
 ```mermaid
 classDiagram
-  class Feature
+  class Coordinates {
+    +x-coord
+    +y-coord
+  }
+  class Feature {
+    +Coordinates
+  }
   Feature <|-- Flipper
   Feature <|-- Lane
   Lane <|-- Outlane
@@ -15,7 +21,9 @@ classDiagram
   Feature <|-- Spinner
   Spinner <|-- Ordered Spinner
   Spinner <|-- Unordered Spinner
-  class Box
+  class Box {
+    +Coordinates
+  }
   Box <|-- Combobox
   class FeatureSet
   FeatureSet <|-- BumperSet
