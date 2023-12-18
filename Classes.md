@@ -22,17 +22,17 @@ classDiagram
   Feature <|-- Bumper
   Feature <|-- DropTarget
   Feature <|-- SpinnerSpace
-    class Box {
+  class Box {
+    +int[] values
     +Coordinates topLeft
     +Coordinates botRight
     +int points
     +fill()
     +clear()
   }
-  Box <|-- Combobox
   class FeatureSet {
     +Feature[] members
-    +areAllFilled()
+    +bool areAllFilled
     +activate()
     +clear()
   }
@@ -46,7 +46,7 @@ classDiagram
   SpinnerSet <|-- OrderedSpinnerSet
   SpinnerSet <|-- UnorderedSpinnerSet
   class Zone {
-    +Feature[] members
+    +Feature[] features
   }
   class Bonus {
     +Coordinates topLeft
