@@ -1,0 +1,1 @@
+This page will contain the design of classes and subclasses for a pin.
