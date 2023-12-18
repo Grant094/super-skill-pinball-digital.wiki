@@ -26,12 +26,13 @@ classDiagram
     +Coordinates topLeft
     +Coordinates botRight
     +int points
+    +fill()
     +clear()
   }
   Box <|-- Combobox
   class FeatureSet {
     +Feature[] members
-    +isFilled()
+    +areAllFilled()
     +activate()
     +clear()
   }
