@@ -24,4 +24,5 @@ classDiagram
   class Zone
   class Bonus
   class BonusIndicator
+  class Ball
 ```
