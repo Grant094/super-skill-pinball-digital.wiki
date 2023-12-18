@@ -11,19 +11,18 @@ classDiagram
   class Feature {
     +Coordinates ballCoord
     +bool enterableFromAbove = True
-    +crossout()
+    +Box[] boxes
+    +fill()
+    +Feature[] canHit()
   }
   Feature <|-- Flipper
   Feature <|-- Lane
   Lane <|-- Outlane
   Lane <|-- Inlane
-  Feature <|-- Alley
   Feature <|-- Bumper
   Feature <|-- DropTarget
-  Feature <|-- Spinner
-  Spinner <|-- Ordered Spinner
-  Spinner <|-- Unordered Spinner
-  class Box {
+  Feature <|-- SpinnerSpace
+    class Box {
     +Coordinates topLeft
     +Coordinates botRight
     +int points
@@ -33,12 +32,18 @@ classDiagram
   class FeatureSet {
     +Feature[] members
     +isFilled()
-    +clear()
     +activate()
+    +clear()
   }
   FeatureSet <|-- BumperSet
   FeatureSet <|-- DropTargetSet
   FeatureSet <|-- SkillshotSet
+  FeatureSet <|-- SpinnerSet
+  class SpinnerSet {
+    +Feature[] spaces
+  }
+  SpinnerSet <|-- OrderedSpinnerSet
+  SpinnerSet <|-- UnorderedSpinnerSet
   class Zone {
     +Feature[] members
   }
@@ -50,7 +55,7 @@ classDiagram
   class BonusIndicator {
     +Coordinates center
     +int radius
-    +crossout()
+    +fill()
   }
   class Ball
   class Score {
