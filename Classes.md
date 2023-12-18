@@ -1,23 +1,27 @@
 This page will contain the design of classes and subclasses for a pin.
 
 ## Classes
-- Feature
-  - Flipper
-  - Lane
-    - Outlane
-    - Inlane
-  - Alley
-  - Bumper
-  - Drop Target
-  - Spinner
-    - Ordered Spinner
-    - Unordered Spinner
-- Box
-  - Combobox
-- Feature Set
-  - Bumper Set
-  - Drop Target Set
-  - Skillshot Set
-- Zone
-- Bonus
-- Bonus Indicator
+
+```mermaid
+classDiagram
+  class Feature
+  Feature <|-- Flipper
+  Feature <|-- Lane
+  Lane <|-- Outlane
+  Lane <|-- Inlane
+  Feature <|-- Alley
+  Feature <|-- Bumper
+  Feature <|-- DropTarget
+  Feature <|-- Spinner
+  Spinner <|-- Ordered Spinner
+  Spinner <|-- Unordered Spinner
+  class Box
+  Box <|-- Combobox
+  class FeatureSet
+  FeatureSet <|-- BumperSet
+  FeatureSet <|-- DropTargetSet
+  FeatureSet <|-- SkillshotSet
+  class Zone
+  class Bonus
+  class BonusIndicator
+```
