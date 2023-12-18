@@ -10,7 +10,8 @@ classDiagram
   }
   class Feature {
     +Coordinates ballCoord
-    +bool enterableFromAbove
+    +bool enterableFromAbove = True
+    +crossout()
   }
   Feature <|-- Flipper
   Feature <|-- Lane
@@ -33,17 +34,24 @@ classDiagram
     +Feature[] members
     +isFilled()
     +clear()
+    +activate()
   }
   FeatureSet <|-- BumperSet
   FeatureSet <|-- DropTargetSet
   FeatureSet <|-- SkillshotSet
-  class Zone
+  class Zone {
+    +Feature[] members
+  }
   class Bonus {
     +Coordinates topLeft
     +Coordinates botRight
     +activate()
   }
-  class BonusIndicator
+  class BonusIndicator {
+    +Coordinates center
+    +int radius
+    +crossout()
+  }
   class Ball
   class Score {
     +increase(int amount)
@@ -53,7 +61,16 @@ classDiagram
     +int round
     +Roll roll
     +Score score
+    +int[] skillshotsAvailable
     +tilt()
+    +nudge(Die die, int newValue)
   }
-  class Roll
+  class Roll {
+    +Die die1
+    +Die die2
+  }
+  class Die {
+    +int value
+    +nudge(int newValue)
+  }
 ```
